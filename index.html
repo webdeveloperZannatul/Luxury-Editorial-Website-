@@ -1,0 +1,2251 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Attraction Strategist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0E1A2B;
+            --navy-soft: #142438;
+            --navy-light: #1E3044;
+            --charcoal: #22262B;
+            --cream: #F7F3EC;
+            --cream-dark: #EFEAE1;
+            --beige: #EBE4DA;
+            --gold: #C6A66A;
+            --gold-light: #E2C993;
+            --white: #FDFCFA;
+            --muted-cream: rgba(247, 243, 236, 0.65);
+            --muted-navy: rgba(14, 26, 43, 0.68);
+            --stroke-gold: rgba(198, 166, 106, 0.35);
+            --glass-navy: rgba(14, 26, 43, 0.55);
+            --glass-cream: rgba(247, 243, 236, 0.08);
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Inter', sans-serif;
+            --ease-slow: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-med: cubic-bezier(0.65, 0.05, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 56px;
+        }
+
+        .section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .label {
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .label::before {
+            content: "";
+            width: 42px;
+            height: 1px;
+            background: var(--gold);
+            opacity: 0.6;
+        }
+
+        .serif {
+            font-family: var(--font-serif);
+            font-weight: 400;
+        }
+
+        .display-title {
+            font-family: var(--font-serif);
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 400;
+            line-height: 1.04;
+            letter-spacing: -0.02em;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.4rem, 4vw, 3.8rem);
+            font-weight: 400;
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+        }
+
+        .text-lead {
+            font-size: 1.05rem;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--muted-navy);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            padding: 18px 42px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.55s var(--ease-slow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--navy);
+            border-color: var(--gold);
+        }
+
+        .btn-gold:hover {
+            background: transparent;
+            color: var(--gold);
+            box-shadow: inset 0 0 0 1px var(--gold);
+        }
+
+        .btn-outline-light {
+            border-color: rgba(247, 243, 236, 0.5);
+            color: var(--cream);
+            background: transparent;
+        }
+
+        .btn-outline-light:hover {
+            background: var(--cream);
+            color: var(--navy);
+            border-color: var(--cream);
+        }
+
+        .btn-outline-dark {
+            border-color: rgba(14, 26, 43, 0.4);
+            color: var(--navy);
+            background: transparent;
+        }
+
+        .btn-outline-dark:hover {
+            background: var(--navy);
+            color: var(--cream);
+            border-color: var(--navy);
+        }
+
+        .btn-large {
+            padding: 22px 54px;
+            font-size: 12px;
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 1.2s var(--ease-slow), transform 1.2s var(--ease-slow);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.15s;
+        }
+        .reveal-delay-2 {
+            transition-delay: 0.3s;
+        }
+        .reveal-delay-3 {
+            transition-delay: 0.45s;
+        }
+
+        /* Gold divider */
+        .gold-divider {
+            width: 70px;
+            height: 1px;
+            background: linear-gradient(to right, var(--gold), transparent);
+        }
+
+        /* HEADER */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            background: transparent;
+            transition: background 0.6s var(--ease-slow), box-shadow 0.6s var(--ease-slow), padding 0.6s var(--ease-slow);
+            padding: 22px 0;
+        }
+
+        .header.scrolled {
+            background: rgba(14, 26, 43, 0.88);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.28);
+            padding: 12px 0;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .header-logo {
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-logo img {
+            height: 52px;
+            width: auto;
+            transition: height 0.5s var(--ease-slow);
+        }
+
+        .header.scrolled .header-logo img {
+            height: 44px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 26px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0.14em;
+            color: rgba(247, 243, 236, 0.82);
+            text-transform: uppercase;
+            position: relative;
+            padding: 6px 2px;
+            transition: color 0.4s ease;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s var(--ease-slow);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .header-cta {
+            padding: 13px 28px;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 10;
+        }
+
+        .menu-toggle span {
+            width: 26px;
+            height: 1px;
+            background: var(--cream);
+            transition: all 0.4s var(--ease-slow);
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-toggle.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .mobile-nav {
+            position: fixed;
+            inset: 0;
+            background: rgba(14, 26, 43, 0.97);
+            -webkit-backdrop-filter: blur(24px);
+            backdrop-filter: blur(24px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            z-index: 150;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s var(--ease-slow);
+        }
+
+        .mobile-nav.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mobile-nav a {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--cream);
+            opacity: 0.8;
+            transition: color 0.3s;
+        }
+
+        .mobile-nav a:hover {
+            color: var(--gold);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            background: var(--navy);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at 70% 80%, rgba(198, 166, 106, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 20%, rgba(198, 166, 106, 0.05) 0%, transparent 45%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            min-height: 100vh;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .hero-copy {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 160px 70px 80px 80px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-copy .label {
+            margin-bottom: 32px;
+        }
+
+        .hero-copy .label::before {
+            background: var(--gold);
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            color: var(--cream);
+            font-weight: 400;
+            font-size: clamp(3rem, 5.5vw, 5.2rem);
+            line-height: 1.02;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            font-weight: 300;
+            color: var(--gold);
+        }
+
+        .hero-copy-text {
+            margin-top: 28px;
+            max-width: 520px;
+            color: var(--muted-cream);
+            font-weight: 300;
+            font-size: 1.02rem;
+            line-height: 1.85;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 48px;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 28px;
+            margin-top: 72px;
+            font-size: 10px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(247, 243, 236, 0.45);
+        }
+
+        .hero-meta span {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-meta span::before {
+            content: "+";
+            color: var(--gold);
+            font-size: 16px;
+        }
+
+        .hero-visual {
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-visual::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, var(--navy) 0%, rgba(14, 26, 43, 0.1) 30%),
+                linear-gradient(to top, var(--navy) 0%, transparent 30%);
+            pointer-events: none;
+        }
+
+        .hero-visual::after {
+            content: "EST. MMXXIV";
+            position: absolute;
+            bottom: 48px;
+            right: 48px;
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            color: rgba(247, 243, 236, 0.55);
+            writing-mode: vertical-rl;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 44px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            z-index: 5;
+            color: rgba(247, 243, 236, 0.6);
+            font-size: 10px;
+            letter-spacing: 0.2em;
+        }
+
+        .hero-scroll-line {
+            width: 1px;
+            height: 60px;
+            background: rgba(247, 243, 236, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-scroll-line::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: var(--gold);
+            animation: scrollLine 2.2s var(--ease-slow) infinite;
+        }
+
+        @keyframes scrollLine {
+            0% { top: -50%; }
+            100% { top: 100%; }
+        }
+
+        /* PHILOSOPHY */
+        .philosophy {
+            background: var(--cream);
+        }
+
+        .philosophy .container {
+            max-width: 1080px;
+            text-align: center;
+        }
+
+        .philosophy-label {
+            justify-content: center;
+        }
+
+        .philosophy-label::before {
+            display: none;
+        }
+
+        .philosophy-quote {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4vw, 3.4rem);
+            line-height: 1.3;
+            font-weight: 300;
+            color: var(--navy);
+            margin-top: 40px;
+            letter-spacing: -0.01em;
+        }
+
+        .philosophy-quote em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .philosophy-sub {
+            max-width: 560px;
+            margin: 36px auto 0;
+            color: var(--muted-navy);
+            font-weight: 300;
+            font-size: 1rem;
+            line-height: 1.85;
+        }
+
+        .philosophy-mood {
+            margin-top: 80px;
+            position: relative;
+        }
+
+        .philosophy-mood img {
+            max-height: 420px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 2px;
+            box-shadow: 0 30px 80px rgba(14, 26, 43, 0.14);
+        }
+
+        .philosophy-caption {
+            margin-top: 22px;
+            font-size: 10px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: rgba(14, 26, 43, 0.45);
+        }
+
+        /* About Ivanka */
+        .about {
+            background: var(--navy);
+            color: var(--cream);
+            overflow: hidden;
+        }
+
+        .about-inner {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .about-media {
+            position: relative;
+        }
+
+        .about-media img {
+            width: 100%;
+            max-height: 620px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .about-media .about-frame {
+            position: absolute;
+            inset: 24px;
+            border: 1px solid rgba(198, 166, 106, 0.35);
+            z-index: 0;
+            margin: 0;
+            pointer-events: none;
+        }
+
+        .about-content .label::before {
+            background: var(--gold);
+        }
+
+        .about-content h2 {
+            margin-top: 24px;
+            font-size: clamp(2.4rem, 4vw, 3.6rem);
+        }
+
+        .about-content h2 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .about-content p {
+            margin-top: 28px;
+            color: var(--muted-cream);
+            font-weight: 300;
+            line-height: 1.9;
+        }
+
+        .about-signature {
+            margin-top: 42px;
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 56px;
+        }
+
+        .about-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .about-stat .num {
+            font-family: var(--font-serif);
+            font-size: 2.4rem;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .about-stat .label {
+            font-size: 10px;
+            color: var(--muted-cream);
+            letter-spacing: 0.16em;
+            margin-top: 8px;
+        }
+
+        /* SERVICES */
+        .services {
+            background: var(--cream);
+        }
+
+        .services-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 80px;
+            gap: 40px;
+        }
+
+        .services-head .section-title {
+            max-width: 600px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border: 1px solid rgba(14, 26, 43, 0.05);
+            border-radius: 2px;
+            padding: 48px 36px;
+            position: relative;
+            transition: all 0.6s var(--ease-slow);
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.7s var(--ease-slow);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 60px rgba(14, 26, 43, 0.08);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-num {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--gold);
+            letter-spacing: 0.1em;
+            margin-bottom: 20px;
+        }
+
+        .service-icon {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            color: var(--navy);
+            line-height: 1;
+            margin-bottom: 28px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 500;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: var(--navy);
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--muted-navy);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 24px;
+            font-size: 10px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+            transition: gap 0.4s;
+        }
+
+        .service-link:hover {
+            gap: 14px;
+        }
+
+        /* WAYS TO WORK TOGETHER */
+        .ways {
+            background: var(--beige);
+        }
+
+        .ways-inner {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .ways-visual {
+            position: relative;
+        }
+
+        .ways-visual img {
+            width: 100%;
+            max-height: 680px;
+            object-fit: cover;
+            box-shadow: 0 40px 80px rgba(14, 26, 43, 0.16);
+        }
+
+        .ways-list {
+            margin-top: 40px;
+            border-top: 1px solid rgba(14, 26, 43, 0.12);
+        }
+
+        .way-item {
+            display: flex;
+            gap: 28px;
+            padding: 32px 0;
+            border-bottom: 1px solid rgba(14, 26, 43, 0.08);
+            transition: background 0.4s ease;
+        }
+
+        .way-item .way-num {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: var(--gold);
+            letter-spacing: 0.05em;
+        }
+
+        .way-item h3 {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: var(--navy);
+        }
+
+        .way-item p {
+            font-size: 0.92rem;
+            color: var(--muted-navy);
+            font-weight: 300;
+            line-height: 1.65;
+            max-width: 440px;
+        }
+
+        .way-item:hover h3 {
+            color: var(--gold);
+        }
+
+        /* PROCESS */
+        .process {
+            background: var(--navy);
+            color: var(--cream);
+        }
+
+        .process-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 80px;
+            gap: 40px;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 60px;
+            position: relative;
+        }
+
+        .process-step {
+            position: relative;
+            padding-top: 40px;
+            border-top: 1px solid rgba(247, 243, 236, 0.14);
+            transition: border-color 0.4s;
+        }
+
+        .process-step:hover {
+            border-top-color: var(--gold);
+        }
+
+        .process-step .step-number {
+            font-family: var(--font-serif);
+            font-size: 3.4rem;
+            color: var(--gold);
+            line-height: 1;
+            opacity: 0.9;
+        }
+
+        .process-step .step-sub {
+            font-size: 10px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: rgba(247, 243, 236, 0.55);
+            margin-top: 12px;
+        }
+
+        .process-step h3 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-top: 14px;
+            line-height: 1.2;
+        }
+
+        .process-step p {
+            margin-top: 14px;
+            font-size: 0.88rem;
+            color: var(--muted-cream);
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* TRANSFORMATIONS */
+        .transformations {
+            background: var(--cream);
+            overflow: hidden;
+        }
+
+        .transform-inner {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .transform-copy .label {
+            margin-bottom: 20px;
+        }
+
+        .transform-copy .section-title {
+            margin-bottom: 28px;
+        }
+
+        .transform-copy p {
+            color: var(--muted-navy);
+            font-weight: 300;
+            line-height: 1.9;
+            max-width: 480px;
+        }
+
+        .transform-testimonial {
+            margin-top: 40px;
+            padding: 32px 40px;
+            background: var(--white);
+            border-left: 2px solid var(--gold);
+            box-shadow: 0 16px 40px rgba(14, 26, 43, 0.06);
+        }
+
+        .transform-testimonial blockquote {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--navy);
+            line-height: 1.6;
+        }
+
+        .transform-testimonial cite {
+            display: block;
+            margin-top: 14px;
+            font-size: 10px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-style: normal;
+        }
+
+        .transform-image-wrap {
+            position: relative;
+        }
+
+        .transform-image-wrap img {
+            width: 100%;
+            max-height: 720px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .transform-image-wrap::after {
+            content: "THE METAMORPHOSIS";
+            position: absolute;
+            bottom: 24px;
+            left: -30px;
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            color: var(--gold);
+            background: var(--navy);
+            padding: 14px 20px;
+            text-transform: uppercase;
+        }
+
+        /* FEATURED IN */
+        .featured {
+            padding: 90px 0;
+            background: var(--cream);
+        }
+
+        .featured-label {
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: rgba(14, 26, 43, 0.45);
+            margin-bottom: 48px;
+        }
+
+        .featured-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .featured-row span {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: rgba(14, 26, 43, 0.6);
+            transition: color 0.5s;
+            letter-spacing: 0.02em;
+        }
+
+        .featured-row span:hover {
+            color: var(--gold);
+        }
+
+        /* TESTIMONIALS */
+        .testimonials {
+            background: var(--navy);
+            color: var(--cream);
+            text-align: center;
+        }
+
+        .testimonials-label {
+            justify-content: center;
+        }
+
+        .testimonials-label::before {
+            display: none;
+        }
+
+        .testimonial-carousel {
+            max-width: 900px;
+            margin: 60px auto 0;
+            position: relative;
+        }
+
+        .testimonial-slide {
+            display: none;
+        }
+
+        .testimonial-slide.active {
+            display: block;
+        }
+
+        .testimonial-slide blockquote {
+            font-family: var(--font-serif);
+            font-size: clamp(1.6rem, 3vw, 2.6rem);
+            font-weight: 300;
+            font-style: italic;
+            line-height: 1.4;
+            color: var(--cream);
+        }
+
+        .testimonial-slide blockquote::before {
+            content: "“";
+            display: block;
+            font-size: 4rem;
+            color: var(--gold);
+            line-height: 0.5;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-slide .author {
+            margin-top: 32px;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .testimonial-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .testimonial-dots button {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(247, 243, 236, 0.24);
+            cursor: pointer;
+            transition: all 0.4s;
+            padding: 0;
+        }
+
+        .testimonial-dots button.active,
+        .testimonial-dots button:hover {
+            background: var(--gold);
+            transform: scale(1.2);
+        }
+
+        /* STATS BAND */
+        .stats-band {
+            background: linear-gradient(to bottom, var(--navy) 0%, var(--navy-soft) 100%);
+            padding: 100px 0;
+            border-top: 1px solid rgba(198, 166, 106, 0.2);
+            border-bottom: 1px solid rgba(198, 166, 106, 0.2);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+            text-align: center;
+        }
+
+        .stat-item .stat-number {
+            font-family: var(--font-serif);
+            font-size: 3.8rem;
+            color: var(--gold);
+            font-weight: 300;
+            line-height: 1;
+        }
+
+        .stat-item .stat-label {
+            margin-top: 12px;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(247, 243, 236, 0.65);
+        }
+
+        /* FAQ */
+        .faq {
+            background: var(--cream);
+        }
+
+        .faq-inner {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 100px;
+        }
+
+        .faq-side .label {
+            margin-bottom: 20px;
+        }
+
+        .faq-side p {
+            margin-top: 20px;
+            color: var(--muted-navy);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .faq-list {
+            border-top: 1px solid rgba(14, 26, 43, 0.1);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(14, 26, 43, 0.1);
+        }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: none;
+            border: none;
+            padding: 30px 0;
+            cursor: pointer;
+            text-align: left;
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: var(--navy);
+            gap: 20px;
+            transition: color 0.4s;
+        }
+
+        .faq-question:hover {
+            color: var(--gold);
+        }
+
+        .faq-icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .faq-icon::before,
+        .faq-icon::after {
+            content: "";
+            position: absolute;
+            background: var(--gold);
+            transition: all 0.5s var(--ease-slow);
+        }
+
+        .faq-icon::before {
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            transform: translateY(-50%);
+        }
+
+        .faq-icon::after {
+            top: 0;
+            left: 50%;
+            width: 1px;
+            height: 100%;
+            transform: translateX(-50%);
+        }
+
+        .faq-item.open .faq-icon::after {
+            transform: translateX(-50%) scaleY(0);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s var(--ease-slow);
+        }
+
+        .faq-answer p {
+            padding-bottom: 30px;
+            padding-right: 60px;
+            font-weight: 300;
+            color: var(--muted-navy);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* CTA */
+        .cta {
+            background: var(--navy);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .cta::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url('https://i.postimg.cc/TPzFXJ8b/TASOffice-Foyerimage.png') center/cover no-repeat;
+            opacity: 0.18;
+            filter: grayscale(30%);
+        }
+
+        .cta::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(14, 26, 43, 0.85) 0%, rgba(14, 26, 43, 0.96) 100%);
+        }
+
+        .cta-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 150px 0;
+        }
+
+        .cta-inner .label {
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .cta-inner .label::before {
+            display: none;
+        }
+
+        .cta-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.6rem, 5vw, 4.5rem);
+            color: var(--cream);
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        .cta-title em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .cta-sub {
+            color: var(--muted-cream);
+            margin-top: 26px;
+            font-weight: 300;
+            max-width: 480px;
+            margin-inline: auto;
+            line-height: 1.8;
+        }
+
+        .cta-inner .btn {
+            margin-top: 44px;
+        }
+
+        .cta-note {
+            margin-top: 30px;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(247, 243, 236, 0.45);
+        }
+
+        /* CONTACT */
+        .contact {
+            background: var(--cream);
+        }
+
+        .contact-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .contact-form-wrap {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-form-wrap .label {
+            margin-bottom: 16px;
+        }
+
+        .contact-form-wrap .section-title {
+            margin-bottom: 28px;
+        }
+
+        .contact-form-wrap .text-lead {
+            margin-bottom: 48px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(14, 26, 43, 0.2);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 300;
+            color: var(--navy);
+            outline: none;
+            transition: border-color 0.5s;
+            border-radius: 0;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(14, 26, 43, 0.4);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .contact-media {
+            position: relative;
+            min-height: 600px;
+        }
+
+        .contact-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            border-radius: 2px;
+        }
+
+        .contact-info {
+            margin-top: 28px;
+            display: flex;
+            gap: 40px;
+        }
+
+        .contact-info-item {
+            font-size: 0.85rem;
+            color: var(--muted-navy);
+            line-height: 1.7;
+        }
+
+        .contact-info-item .info-label {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--navy);
+            color: var(--cream);
+            padding: 100px 0 40px;
+            position: relative;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 60px;
+            flex-wrap: wrap;
+            padding-bottom: 60px;
+            border-bottom: 1px solid rgba(247, 243, 236, 0.1);
+        }
+
+        .footer-logo img {
+            height: 60px;
+            width: auto;
+            filter: brightness(1.2);
+        }
+
+        .footer-desc {
+            max-width: 360px;
+            font-size: 0.9rem;
+            color: var(--muted-cream);
+            font-weight: 300;
+            line-height: 1.8;
+            margin-top: 24px;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: var(--muted-cream);
+            font-weight: 300;
+            transition: color 0.3s;
+            display: block;
+            padding: 6px 0;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 36px;
+            font-size: 0.8rem;
+            color: rgba(247, 243, 236, 0.35);
+        }
+
+        .footer-bottom .socials {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-bottom .socials a {
+            font-size: 0.8rem;
+            color: rgba(247, 243, 236, 0.5);
+            transition: color 0.3s;
+        }
+
+        .footer-bottom .socials a:hover {
+            color: var(--gold);
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 1200px) {
+            .nav-links {
+                display: none;
+            }
+
+            .header-cta {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                position: absolute;
+                inset: 0;
+                opacity: 0.22;
+            }
+
+            .hero-visual::before {
+                background: linear-gradient(to top, var(--navy) 0%, rgba(14, 26, 43, 0.2) 70%, transparent 100%);
+            }
+
+            .hero-copy {
+                padding: 150px 40px 80px;
+                position: relative;
+                z-index: 3;
+            }
+
+            .hero-copy .hero-title {
+                font-size: clamp(2.8rem, 10vw, 4.5rem);
+            }
+
+            .hero-sub {
+                color: rgba(247, 243, 236, 0.7);
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+
+            .about-inner {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .ways-inner {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .transform-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-inner {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .contact-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-media {
+                min-height: 400px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 24px;
+            }
+
+            .section {
+                padding: 90px 0;
+            }
+
+            .hero-copy {
+                padding: 130px 24px 60px;
+            }
+
+            .hero-meta {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-row {
+                gap: 40px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .stat-item .stat-number {
+                font-size: 2.8rem;
+            }
+
+            .about-stats {
+                flex-wrap: wrap;
+                gap: 24px;
+            }
+
+            .about-media {
+                max-height: 460px;
+            }
+
+            .ways-inner {
+                display: block;
+            }
+
+            .ways-visual {
+                margin-bottom: 40px;
+            }
+
+            .transform-image-wrap::after {
+                left: 12px;
+                bottom: 12px;
+            }
+
+            .faq-question {
+                font-size: 1.2rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .footer-top {
+                flex-direction: column;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .footer-links {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="#home" class="header-logo">
+                <img src="https://i.postimg.cc/vZfMy6pp/logo1.png" alt="The Attraction Strategist" />
+            </a>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#process">Process</a>
+                <a href="#ways">Ways</a>
+                <a href="#results">Results</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Contact</a>
+                <a href="#apply">Apply</a>
+            </nav>
+            <a href="#apply" class="btn btn-gold header-cta">Apply</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#ways">Ways Together</a>
+        <a href="#results">Results</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="#apply">Apply</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-inner">
+            <div class="hero-copy">
+                <span class="label reveal">For the Successful Gentleman</span>
+                <h1 class="hero-title reveal">
+                    The Art of<br>
+                    <em>Irresistible</em><br>
+                    Presence.
+                </h1>
+                <p class="hero-sub lead reveal reveal-delay-1">
+                    A private attraction strategy, image consulting, and coaching atelier serving extraordinary men who refuse to leave their impact to chance.
+                </p>
+                <div class="hero-actions reveal reveal-delay-2">
+                    <a href="#apply" class="btn btn-gold btn-large">Apply for a Private Consultation</a>
+                    <a href="#services" class="btn btn-outline-light">Explore the Method</a>
+                </div>
+                <div class="hero-meta reveal reveal-delay-3">
+                    <span>By Application Only</span>
+                    <span>London · Monaco · New York</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="https://i.postimg.cc/rwcpq5T2/IMG-6583.jpg" alt="Ivanka — Founder of the Attraction Strategist" />
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span class="hero-scroll-line"></span>
+            Scroll
+        </div>
+    </section>
+
+    <!-- PHILOSOPHY -->
+    <section class="philosophy section">
+        <div class="container">
+            <div class="philosophy-label label reveal">Brand Philosophy</div>
+            <p class="philosophy-quote reveal">
+                "The most magnetic presence is not inherited.
+                It is quietly, deliberately <em>architected</em> — signal by signal, gesture by gesture."
+            </p>
+            <p class="philosophy-sub reveal reveal-delay-1">
+                Everything a man wears, says, and performs in the room either amplifies how the world sees him — or softly diminishes it. We craft the former, meticulously.
+            </p>
+            <div class="philosophy-moodboard reveal reveal-delay-2">
+                <img src="https://i.postimg.cc/BbTGzwXb/The-Attraction-Strategist-Brand-Mood-Board.png" alt="The Attraction Strategist Mood Board" />
+                <div class="philosophy-caption">The Attraction Strategist — Visual Identity</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about section" id="about">
+        <div class="container about-inner">
+            <div class="about-media reveal">
+                <div class="about-frame"></div>
+                <img src="https://i.postimg.cc/Z5KhfHZB/TASlookbook-Cover.png" alt="Ivanka — Attraction Strategist" />
+            </div>
+            <div class="about-content">
+                <span class="label">About Ivanka</span>
+                <h2 class="section-title reveal">
+                    Quiet mastermind behind <em>extraordinary</em> men.
+                </h2>
+                <p class="reveal reveal-delay-1">
+                    Ivanka works with a small collection of successful men worldwide — founders, artists, executives — guiding them through a complete reinvention of image, attraction psychology and magnetic presence. Her approach blends editorial styling, confidence architecture and human dynamics into a singularly private and bespoke transformation experience.
+                </p>
+                <p class="reveal reveal-delay-1">
+                    She is trusted not for what she says, but for what she sees — and for the decisive, lasting change the world notices in her clients.
+                </p>
+                <div class="about-signature reveal reveal-delay-2">Ivanka</div>
+                <div class="about-stats reveal reveal-delay-2">
+                    <div class="about-stat">
+                        <span class="num">12+</span>
+                        <span class="label"style="color: white;">Years of Mastery</span>
+                    </div>
+                    <div class="about-stat">
+                        <span class="num">90+</span>
+                        <span class="label" style="color: white;">Elite Clients</span>
+                    </div>
+                    <div class="about-stat">
+                        <span class="num">97%</span>
+                        <span class="label"style="color: white;">Referral Rate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services section" id="services">
+        <div class="container">
+            <div class="services-head">
+                <div>
+                    <span class="label">Signature Services</span>
+                    <h2 class="section-title reveal">The craft of becoming <em>unforgettable</em>.</h2>
+                </div>
+                <a href="#contact" class="btn btn-outline-dark reveal reveal-delay-1">Request an Enquiry</a>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <span class="service-num">01</span>
+                    <span class="service-icon">◈</span>
+                    <h3>Image Architecture</h3>
+                    <p>An exact styling philosophy that aligns your silhouette, palette and wardrobe with the impression you intend to make.</p>
+                    <span class="service-link">Learn more →</span>
+                </div>
+                <div class="service-card reveal reveal-delay-1">
+                    <span class="service-num">02</span>
+                    <span class="service-icon">◉</span>
+                    <h3>Attraction Strategy</h3>
+                    <p>The unseen physics of magnetism — calibrated the way presence, masculinity, and invitation in your life.</p>
+                    <span class="service-link">Learn more →</span>
+                </div>
+                <div class="service-card reveal reveal-delay-2">
+                    <span class="service-num">03</span>
+                    <span class="service-icon">✦</span>
+                    <h3>Presence &amp; Communication</h3>
+                    <p>A refined cassette of voice, movement and conversational command that broadcasts you before you enter.</p>
+                    <span class="service-link">Learn more →</span>
+                </div>
+                <div class="service-card reveal reveal-delay-3">
+                    <span class="service-num">04</span>
+                    <span class="service-icon">◐</span>
+                    <h3>Private Wardrobe Curation</h3>
+                    <p>In-person fittings, archiving and long-term excellence for the rare master-conscious man. Delivered quietly.</p>
+                    <span class="service-link">Learn more →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WAYS TO WORK TOGETHER -->
+    <section class="ways section" id="ways">
+        <div class="container ways-inner">
+            <div class="ways-visual reveal">
+                <img src="https://i.postimg.cc/j5JTHjTS/Man-Tuxedo.png" alt="A quiet power full of attraction" />
+            </div>
+            <div class="ways-content">
+                <span class="label">Ways to Work Together</span>
+                <h2 class="section-title reveal">Tailored engagement,<br>utterly discretionary.</h2>
+                <p class="lead reveal reveal-delay-1">
+                    Choose the level of transformation your vision demands. Each engagement is single-private, frequent, and intensively curated by Ivanka.
+                </p>
+                <div class="ways-list">
+                    <div class="way-item reveal">
+                        <span class="way-num">I</span>
+                        <div>
+                            <h3>The Ambassador Programme</h3>
+                            <p>A 12-month lifestyle transformation — image, attraction architecture, presence, and wardrobe.</p>
+                        </div>
+                    </div>
+                    <div class="way-item reveal reveal-delay-1">
+                        <span class="way-num">II</span>
+                        <div>
+                            <h3>The Executive Edge</h3>
+                            <p>Six months of focused image and presence work for leaders needing immediate gravitational impact.</p>
+                        </div>
+                    </div>
+                    <div class="way-item reveal reveal-delay-2">
+                        <span class="way-num">III</span>
+                        <div>
+                            <h3>Private Sessions</h3>
+                            <p>Invitation-only coaching for the man who prefers the sacred private ritual of one-to-one refinement.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process section" id="process">
+        <div class="container">
+            <div class="process-head">
+                <div>
+                    <span class="label">The Four-Step Method</span>
+                    <h2 class="section-title reveal">The transformation begins in the unseen.</h2>
+                </div>
+                <p class="lead reveal reveal-delay-1">
+                    A disciplined, meticulous composition of the new you.
+                </p>
+            </div>
+            <div class="process-grid">
+                <div class="process-step reveal">
+                    <span class="step-number">01</span>
+                    <span class="step-sub">The Discovery</span>
+                    <h3>The Deep</h3>
+                    <p>A private audit of your image, confidence and attraction patterns. No small talk, just signal.</p>
+                </div>
+                <div class="process-step reveal reveal-delay-1">
+                    <span class="step-number">02</span>
+                    <span class="step-sub">The Blueprint</span>
+                    <h3>The Architecture</h3>
+                    <p>Your entire image and attraction platform, forged and structured for your real-world end goals.</p>
+                </div>
+                <div class="process-step reveal reveal-delay-2">
+                    <span class="step-number">03</span>
+                    <span class="step-sub">The Reveal</span>
+                    <h3>The Craft</h3>
+                    <p>We dress, speak, move, and execute. You see yourself transformed in front of a mirror for the first time.</p>
+                </div>
+                <div class="process-step reveal reveal-delay-3">
+                    <span class="step-number">04</span>
+                    <span class="step-sub">The Mastery</span>
+                    <h3>The Movement Ahead</h3>
+                    <p>Long-term maintenance, discretionary sessions and private access to Ivanka's inner circle.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLIENT TRANSFORMATIONS -->
+    <section class="transformations section" id="results">
+        <div class="container transform-inner">
+            <div class="transform-copy">
+                <span class="label">Client Transformations</span>
+                <h2 class="section-title reveal">From visible success to quiet seduction.</h2>
+                <p class="reveal reveal-delay-1">
+                    Our clients arrive professionally triumphant, yet often invisible in the room. They leave with a taste, a concise authority and a captivating identity — a presence the room cannot resist address.
+                </p>
+                <div class="transform-testimonial reveal reveal-delay-2">
+                    <blockquote>
+                        “She saw what I couldn't. In one season, the world began addressing me differently — in negotiations, in rooms, everywhere.”
+                    </blockquote>
+                    <cite>Executive, London</cite>
+                </div>
+            </div>
+            <div class="transform-media-wrap reveal reveal-delay-after">
+                <img src="https://i.postimg.cc/j5JTHjTS/Man-Tuxedo.png" alt="Man Tuxedo — Client Transformation" />
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED IN -->
+    <section class="featured">
+        <div class="container">
+            <div class="featured-label">As Featured In</div>
+            <div class="featured-row">
+                <span>The Modern Gent</span>
+                <span>LUXE Executive</span>
+                <span>VOGUE Hommes</span>
+                <span>Empire Standard</span>
+                <span>ATTACK CONTENT</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials section" id="testimonials">
+        <div class="container">
+            <span class="label testimonials-label">Client Testimonials</span>
+            <div class="testimonial-carousel">
+                <div class="testimonial-slide active">
+                    <blockquote>I didn’t know how present I was — then her. The first time I entered a boardroom after finalising, every head turned before I said a word.</blockquote>
+                    <span class="author">Founder, London</span>
+                </div>
+                <div class="testimonial-slide">
+                    <blockquote>It is the most sophisticated, targeted transformation I have ever invested in. My self says in the room now as I once did only in my dreams.</blockquote>
+                    <span class="author">CEO, Dubai &amp; Monaco</span>
+                </div>
+                <div class="testimonial-slide">
+                    <blockquote>Privately, I've hired many image experts. Ivanka sees systems, not surface. The result is not only the way I look, it is the way things obey around me.</blockquote>
+                    <span class="author">Managing Partner, New York</span>
+                </div>
+            </div>
+            <div class="testimonial-dots">
+                <button class="active" data-slide="0" aria-label="Testimonial 1"></button>
+                <button data-slide="1" aria-label="Testimonial 2"></button>
+                <button data-slide="2" aria-label="Testimonial 3"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <div class="stats-band">
+        <div class="container stats-grid">
+            <div class="stat-item reveal">
+                <div class="stat-number">90<span style="font-size:2rem;color:var(--gold);">+</span></div>
+                <div class="stat-n" style="color: white;">Elite Clients Transformed</div>
+            </div>
+            <div class="stat-item reveal reveal-delay-1">
+                <div class="stat-number">12</div>
+                <div class="stat-n" style="color: white;">Years of Discreet Practice</div>
+            </div>
+            <div class="stat-item reveal reveal-delay-2">
+                <div class="stat-number">97<span style="font-size:2rem;color:var(--gold);">%</span></div>
+                <div class="stat-n" style="color: white;">Clients Refer Friends</div>
+            </div>
+            <div class="stat-item reveal reveal-delay-3">
+                <div class="stat-number">3</div>
+                <div class="stat-n" style="color: white;">International Destinations</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ -->
+    <section class="faq section" id="faq">
+        <div class="container faq-inner">
+            <div class="faq-side">
+                <span class="label">The Invitation</span>
+                <h2 class="section-title reveal">Frequently considered questions.</h2>
+                <p class="reveal reveal-delay-1">
+                    Discretion is the foundation of this practice. Every engagement is designed for the private man.
+                </p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Who is The Attraction Strategist for?
+                        <span class="faq-icon"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Success men — founders, executives, artists and global profesions — who have accomplished into the contemporary exterior and want to cultivate a main magnetic presence that matches their discoveries.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Why is the programme by application only?
+                        <span class="faq-icon"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absently we work with a small number of men at a time. This preserves the level of extreme personal attention, confidentiality and high transformation that every pathway."</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How long does a transformation take?
+                        <span class="faq-icon"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Most programmes last between six and twelve months. The first visible shift begins in the first private consultation — but48 real ripples occur in the first 90 days.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What happens after the application?
+                        <span class="faq-icon"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>A private introductory conversation is scheduled with Ivanka herself. If the undertaking feels like a match, a personalised architecture plan shall be drafted in your honour.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- APPLICATION CTA -->
+    <section class="cta section" id="apply">
+        <div class="container cta-inner">
+            <span class="label">The Exclusive Invitation</span>
+            <h2 class="cta-title reveal">Your presence begins<br>with a single <em>decision.</em></h2>
+            <p class="cta-sub reveal reveal-delay-1">
+                Evaluate the gravity of the next chapter. We welcome applications from men ready to command a room with 
+                absolute elegance.
+            </p>
+            <a href="#contact" class="btn btn-gold btn-large reveal reveal-delay-2">Apply in Confidence</a>
+            <div class="cta-note reveal reveal-delay-2">
+                Private Consultation · Strict Confidentiality
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact section" id="contact">
+        <div class="container contact-inner">
+            <div class="contact-form-wrap">
+                <span class="label">Enquire &amp; Apply</span>
+                <h2 class="section-title reveal">The private correspondence</h2>
+                <p class="lead reveal reveal-delay-1">
+                    Complete the components below. Your message is read only by Ivanka, and is received under the seal of discretion.
+                </p>
+                <form onsubmit="event.preventDefault(); alert('Thank you. Your private enquiry has been received.');">
+                    <div class="form-group">
+                        <input type="text" placeholder="Full Name" name="name" required />
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email Address" name="email" required />
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="City / Country" name="city" />
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="A short note about your intention…" name="message"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-outline-dark">Send in Confidence</button>
+                </form>
+                <div class="contact-info">
+                    <div class="contact-info-item">
+                        <span class="info-label">London</span>
+                        By private appointment
+                    </div>
+                    <div class="contact-info-item">
+                        <span class="info-label">Monaco</span>
+                        By private appointment
+                    </div>
+                    <div class="contact-info-item">
+                        <span class="info-label">New York</span>
+                        By private appointment
+                    </div>
+                </div>
+            </div>
+            <div class="contact-media">
+                <img src="https://i.postimg.cc/TPzFXJ8b/TASOffice-Foyerimage.png" alt="The Attraction Strategist Private Office" />
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="https://i.postimg.cc/vZfMy6pp/logo1.png" alt="The Attraction Strategist" />
+                    </div>
+                    <p class="footer-desc">
+                        An exclusive attraction strategy, image consultancy and coaching atelier for gentlemen. Quiet confidence, crafted.
+                    </p>
+                </div>
+                <div class="footer-links">
+                    <div>
+                        <a href="#home">Home</a>
+                        <a href="#about">About</a>
+                        <a href="#services">Services</a>
+                        <a href="#process">Process</a>
+                    </div>
+                    <div>
+                        <a href="#ways">Ways to Work Together</a>
+                        <a href="#results">Results</a>
+                        <a href="#faq">FAQ</a>
+                        <a href="#apply">Apply</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 The Attraction Strategist. All rights reserved. Developed by Zannatul.</span>
+                <div class="socials">
+                    <a href="#">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">YouTube</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll state
+        const header = document.getElementById('header');
+        const onScroll = () => {
+            header.classList.toggle('scrolled', window.scrollY > 40);
+        };
+        window.addEventListener('scroll', onScroll);
+
+        // Mobile menu
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileNav = document.getElementById('mobileNav');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            mobileNav.classList.toggle('open');
+        });
+
+        mobileNav.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                mobileNav.classList.remove('open');
+            });
+        });
+
+        // Reveal animations
+        const revealElements = document.querySelectorAll('.reveal');
+        const observerOptions = {
+            threshold: 0.12,
+            rootMargin: '0px 0px -60px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach((el, index) => {
+            if (el.classList.contains('reveal-delay-1')) {
+                el.style.transitionDelay = '0.1s';
+            } else if (el.classList.contains('reveal-delay-2')) {
+                el.style.transitionDelay = '0.2s';
+            } else if (el.classList.contains('reveal-delay-3')) {
+                el.style.transitionDelay = '0.3s';
+            }
+            observer.observe(el);
+        });
+
+        // FAQ accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach((item) => {
+            const question = item.querySelector('.faq-question');
+            const answer = item.querySelector('.faq-answer');
+            question.addEventListener('click', () => {
+                const isOpen = item.classList.contains('open');
+                faqItems.forEach((other) => {
+                    other.classList.remove('open');
+                    other.querySelector('.faq-answer').style.maxHeight = null;
+                });
+                if (!isOpen) {
+                    item.classList.add('open');
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                }
+            });
+        });
+
+        // Testimonial carousel
+        const dots = document.querySelectorAll('.testimonial-dots button');
+        const slides = document.querySelectorAll('.testimonial-slide');
+
+        dots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+                const slideIndex = dot.dataset.slide;
+                slides.forEach((slide, idx) => {
+                    slide.classList.toggle('active', idx === parseInt(slideIndex));
+                });
+                dots.forEach((d) => d.classList.remove('active'));
+                dot.classList.add('active');
+            });
+        });
+
+        // Smooth anchor scrolling with offset
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    const offset = targetId === '#home' ? 0 : 80;
+                    const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
